@@ -1,0 +1,1166 @@
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Das große Quiz</title>
+
+<style>
+
+/* =========================
+   GRUNDLAYOUT
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at 10% 20%, #ff0080 0%, transparent 30%),
+        radial-gradient(circle at 90% 20%, #00e5ff 0%, transparent 30%),
+        radial-gradient(circle at 20% 90%, #ffe600 0%, transparent 30%),
+        radial-gradient(circle at 90% 90%, #7c00ff 0%, transparent 35%),
+        linear-gradient(135deg, #6a00f4, #00c6ff);
+
+    background-size: 150% 150%;
+    animation: backgroundMove 8s ease-in-out infinite alternate;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes backgroundMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+
+/* =========================
+   QUIZ CONTAINER
+========================= */
+
+.quiz-container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 680px;
+
+    padding: 60px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 5px solid rgba(255, 255, 255, 0.7);
+
+    border-radius: 35px;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.30),
+        0 0 50px rgba(255, 255, 255, 0.25);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* =========================
+   SCREENS
+========================= */
+
+.screen {
+    width: 100%;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* =========================
+   STARTSEITE
+========================= */
+
+.quiz-logo {
+    width: 130px;
+    height: 130px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 65px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff0080,
+            #ff8c00,
+            #ffe600,
+            #00e5ff,
+            #7c00ff
+        );
+
+    background-size: 300% 300%;
+
+    border-radius: 50%;
+
+    animation:
+        logoAnimation 5s ease infinite,
+        pulse 2s infinite;
+
+    box-shadow:
+        0 10px 40px rgba(124, 0, 255, 0.5);
+}
+
+@keyframes logoAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.07);
+    }
+}
+
+
+h1 {
+    font-size: 58px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff0080,
+            #7c00ff,
+            #00aaff,
+            #00c853
+        );
+
+    background-size: 300%;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: textColor 5s infinite;
+
+    margin-bottom: 15px;
+}
+
+@keyframes textColor {
+    0% {
+        background-position: 0%;
+    }
+
+    50% {
+        background-position: 100%;
+    }
+
+    100% {
+        background-position: 0%;
+    }
+}
+
+
+.subtitle {
+    font-size: 21px;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+
+/* =========================
+   START BUTTON
+========================= */
+
+.start-btn {
+    color: white;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff0080,
+            #ff8c00,
+            #ffe600,
+            #00c853,
+            #00bfff,
+            #7c00ff
+        );
+
+    background-size: 400% 100%;
+
+    padding: 20px 45px;
+
+    font-size: 19px;
+
+    border: none;
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 30px rgba(124, 0, 255, 0.35);
+
+    animation: buttonColors 6s infinite;
+}
+
+@keyframes buttonColors {
+    0% {
+        background-position: 0%;
+    }
+
+    50% {
+        background-position: 100%;
+    }
+
+    100% {
+        background-position: 0%;
+    }
+}
+
+.start-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+}
+
+
+/* =========================
+   QUIZ TOP
+========================= */
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    color: #4b5563;
+}
+
+
+/* =========================
+   FORTSCHRITTSBALKEN
+========================= */
+
+.progress-container {
+    width: 100%;
+    height: 18px;
+
+    background: #e5e7eb;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-bottom: 40px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff0080,
+            #ff8c00,
+            #ffe600,
+            #00c853,
+            #00bfff,
+            #7c00ff
+        );
+
+    background-size: 300%;
+
+    animation: progressColors 4s infinite;
+
+    transition: width 0.5s ease;
+}
+
+@keyframes progressColors {
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 100%;
+    }
+}
+
+
+/* =========================
+   FRAGE
+========================= */
+
+.question {
+    font-size: 36px;
+
+    color: #312e81;
+
+    margin-bottom: 35px;
+
+    line-height: 1.3;
+}
+
+
+/* =========================
+   ANTWORTEN
+========================= */
+
+.answers {
+    display: grid;
+    gap: 18px;
+}
+
+.answer {
+    width: 100%;
+    min-height: 70px;
+
+    padding: 20px 25px;
+
+    border: 3px solid transparent;
+
+    border-radius: 18px;
+
+    background: #f3f4f6;
+
+    color: #333;
+
+    font-size: 18px;
+
+    text-align: left;
+
+    transition: 0.2s;
+}
+
+.answer:hover:not(:disabled) {
+    transform: translateX(7px) scale(1.01);
+
+    border-color: #7c00ff;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fff0f8,
+            #f0f8ff
+        );
+
+    box-shadow:
+        0 8px 20px rgba(124, 0, 255, 0.15);
+}
+
+
+/* RICHTIG */
+
+.answer.correct {
+    background: #dcfce7;
+
+    border-color: #22c55e;
+
+    color: #166534;
+
+    box-shadow:
+        0 0 20px rgba(34, 197, 94, 0.35);
+}
+
+
+/* FALSCH */
+
+.answer.wrong {
+    background: #fee2e2;
+
+    border-color: #ef4444;
+
+    color: #991b1b;
+
+    box-shadow:
+        0 0 20px rgba(239, 68, 68, 0.3);
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+
+/* =========================
+   FEEDBACK
+========================= */
+
+.feedback {
+    min-height: 35px;
+
+    margin-top: 25px;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    color: #7c00ff;
+}
+
+
+/* =========================
+   NEXT BUTTON
+========================= */
+
+.next-btn {
+    margin-top: 25px;
+
+    padding: 17px 30px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c00ff,
+            #00aaff
+        );
+
+    border: none;
+
+    border-radius: 16px;
+
+    font-size: 17px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 170, 255, 0.3);
+
+    transition: 0.2s;
+}
+
+.next-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+
+/* =========================
+   ERGEBNIS
+========================= */
+
+.result-icon {
+    font-size: 90px;
+
+    margin-bottom: 20px;
+
+    animation: resultPulse 1.5s infinite;
+}
+
+@keyframes resultPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+
+.result-title {
+    font-size: 45px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff0080,
+            #7c00ff,
+            #00bfff,
+            #00c853
+        );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    margin-bottom: 15px;
+}
+
+
+.result-score {
+    font-size: 30px;
+
+    font-weight: bold;
+
+    color: #7c00ff;
+
+    margin-bottom: 15px;
+}
+
+
+.result-text {
+    font-size: 21px;
+
+    color: #666;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   ABSCHLUSSHINWEIS
+========================= */
+
+.close-message {
+    margin-top: 25px;
+
+    font-size: 15px;
+
+    color: #888;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .quiz-container {
+        min-height: 600px;
+
+        padding: 30px 20px;
+
+        border-radius: 25px;
+    }
+
+    h1 {
+        font-size: 39px;
+    }
+
+    .question {
+        font-size: 25px;
+    }
+
+    .answer {
+        font-size: 16px;
+    }
+
+    .quiz-logo {
+        width: 90px;
+        height: 90px;
+
+        font-size: 45px;
+    }
+
+    .result-title {
+        font-size: 34px;
+    }
+
+    .result-score {
+        font-size: 24px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="quiz-container">
+
+    <!-- =========================
+         START
+    ========================== -->
+
+    <div id="start-screen" class="screen">
+
+        <div class="quiz-logo">
+            🧠
+        </div>
+
+        <h1>
+            Das große Quiz
+        </h1>
+
+        <p class="subtitle">
+            🌈 Teste dein Wissen mit 15 spannenden Fragen! 🌈
+        </p>
+
+        <button class="start-btn" onclick="startQuiz()">
+            🚀 Quiz starten
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         QUIZ
+    ========================== -->
+
+    <div id="quiz-screen" class="screen hidden">
+
+        <div class="quiz-top">
+
+            <span id="question-number">
+                Frage 1 von 15
+            </span>
+
+            <span id="score">
+                Punkte: 0
+            </span>
+
+        </div>
+
+
+        <div class="progress-container">
+
+            <div
+                id="progress-bar"
+                class="progress-bar">
+            </div>
+
+        </div>
+
+
+        <h2
+            id="question"
+            class="question">
+        </h2>
+
+
+        <div
+            id="answers"
+            class="answers">
+        </div>
+
+
+        <div
+            id="feedback"
+            class="feedback">
+        </div>
+
+
+        <button
+            id="next-btn"
+            class="next-btn hidden"
+            onclick="nextQuestion()">
+
+            Nächste Frage →
+
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         ERGEBNIS
+    ========================== -->
+
+    <div id="result-screen" class="screen hidden">
+
+        <div
+            id="result-icon"
+            class="result-icon">
+            🏆
+        </div>
+
+        <h2
+            id="result-title"
+            class="result-title">
+            Quiz beendet!
+        </h2>
+
+        <div
+            id="result-score"
+            class="result-score">
+        </div>
+
+        <p
+            id="result-text"
+            class="result-text">
+        </p>
+
+        <p class="close-message">
+            ✨ Das Quiz wird gleich geschlossen ... ✨
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+/* =========================
+   FRAGEN
+========================= */
+
+const questions = [
+
+    {
+        question: "Was ist die Hauptstadt von Deutschland?",
+        answers: ["München", "Berlin", "Hamburg", "Köln"],
+        correct: 1
+    },
+
+    {
+        question: "Wie viele Tage hat eine Woche?",
+        answers: ["5 Tage", "6 Tage", "7 Tage", "8 Tage"],
+        correct: 2
+    },
+
+    {
+        question: "Welcher Planet ist der Sonne am nächsten?",
+        answers: ["Venus", "Merkur", "Mars", "Erde"],
+        correct: 1
+    },
+
+    {
+        question: "Wie viele Minuten hat eine Stunde?",
+        answers: ["30", "45", "60", "90"],
+        correct: 2
+    },
+
+    {
+        question: "Welche Sprache wird in Deutschland hauptsächlich gesprochen?",
+        answers: ["Englisch", "Deutsch", "Französisch", "Spanisch"],
+        correct: 1
+    },
+
+    {
+        question: "Wie viele Kontinente gibt es im gängigen Modell?",
+        answers: ["5", "6", "7", "8"],
+        correct: 2
+    },
+
+    {
+        question: "Welches Tier wird oft als „König der Tiere“ bezeichnet?",
+        answers: ["Tiger", "Löwe", "Elefant", "Wolf"],
+        correct: 1
+    },
+
+    {
+        question: "Wie viele Seiten hat ein normaler Würfel?",
+        answers: ["4", "6", "8", "12"],
+        correct: 1
+    },
+
+    {
+        question: "Welche Farbe entsteht aus Blau und Gelb?",
+        answers: ["Rot", "Grün", "Lila", "Orange"],
+        correct: 1
+    },
+
+    {
+        question: "Wie viele Monate hat ein Jahr?",
+        answers: ["10", "11", "12", "13"],
+        correct: 2
+    },
+
+    {
+        question: "Welches Organ pumpt Blut durch den Körper?",
+        answers: ["Lunge", "Magen", "Herz", "Leber"],
+        correct: 2
+    },
+
+    {
+        question: "Wie viele Stunden hat ein Tag?",
+        answers: ["12", "18", "24", "48"],
+        correct: 2
+    },
+
+    {
+        question: "Welcher ist der größte Ozean der Erde?",
+        answers: ["Atlantik", "Indischer Ozean", "Pazifik", "Arktischer Ozean"],
+        correct: 2
+    },
+
+    {
+        question: "Wie viele Sekunden hat eine Minute?",
+        answers: ["30", "45", "60", "90"],
+        correct: 2
+    },
+
+    {
+        question: "Welches Gas atmen Menschen hauptsächlich ein?",
+        answers: ["Sauerstoff", "Kohlendioxid", "Wasserstoff", "Helium"],
+        correct: 0
+    }
+
+];
+
+
+let currentQuestion = 0;
+let score = 0;
+
+
+/* =========================
+   FEEDBACK
+========================= */
+
+const correctMessages = [
+    "🎉 Sehr gut! Das war richtig!",
+    "🔥 Stark! Du kennst dich aus!",
+    "👏 Perfekt! Genau die richtige Antwort!",
+    "🚀 Volltreffer! Weiter so!",
+    "⭐ Klasse gemacht!",
+    "🧠 Dein Wissen ist beeindruckend!",
+    "💪 Richtig! Du bist auf dem richtigen Weg!",
+    "🏆 Punkt für dich!",
+    "😎 Genau! Das sitzt!",
+    "✨ Hervorragend!"
+];
+
+
+const wrongMessages = [
+    "❌ Leider falsch. Aber die nächste Chance kommt!",
+    "😅 Fast! Leider war das nicht die richtige Antwort.",
+    "💡 Nicht schlimm – aus Fehlern lernt man!",
+    "🤔 Gute Idee, aber leider nicht richtig.",
+    "❌ Dieses Mal hat es nicht geklappt.",
+    "🧠 Knapp daneben! Versuch es bei der nächsten Frage erneut.",
+    "😬 Leider falsch – aber weiter geht's!",
+    "💭 Das war leider nicht die richtige Lösung.",
+    "❌ Schade! Die richtige Antwort war eine andere.",
+    "📚 Wieder etwas gelernt!"
+];
+
+
+function getRandomMessage(messages) {
+
+    return messages[
+        Math.floor(Math.random() * messages.length)
+    ];
+
+}
+
+
+/* =========================
+   SCREEN WECHSELN
+========================= */
+
+function showScreen(screenId) {
+
+    document
+        .querySelectorAll(".screen")
+        .forEach(screen => {
+
+            screen.classList.add("hidden");
+
+        });
+
+    document
+        .getElementById(screenId)
+        .classList.remove("hidden");
+
+}
+
+
+/* =========================
+   QUIZ STARTEN
+========================= */
+
+function startQuiz() {
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    showScreen("quiz-screen");
+
+    showQuestion();
+
+}
+
+
+/* =========================
+   FRAGE ANZEIGEN
+========================= */
+
+function showQuestion() {
+
+    const q = questions[currentQuestion];
+
+
+    document.getElementById("question-number").textContent =
+        `Frage ${currentQuestion + 1} von ${questions.length}`;
+
+
+    document.getElementById("score").textContent =
+        `Punkte: ${score}`;
+
+
+    document.getElementById("question").textContent =
+        q.question;
+
+
+    document.getElementById("progress-bar").style.width =
+        `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+
+    const answersContainer =
+        document.getElementById("answers");
+
+    answersContainer.innerHTML = "";
+
+
+    q.answers.forEach((answer, index) => {
+
+        const button =
+            document.createElement("button");
+
+        button.classList.add("answer");
+
+        button.textContent = answer;
+
+        button.onclick =
+            () => selectAnswer(index);
+
+        answersContainer.appendChild(button);
+
+    });
+
+
+    document.getElementById("feedback").textContent = "";
+
+    document
+        .getElementById("next-btn")
+        .classList.add("hidden");
+
+}
+
+
+/* =========================
+   ANTWORT AUSWERTEN
+========================= */
+
+function selectAnswer(selectedIndex) {
+
+    const q = questions[currentQuestion];
+
+
+    const answerButtons =
+        document.querySelectorAll(".answer");
+
+
+    answerButtons.forEach(button => {
+
+        button.disabled = true;
+
+    });
+
+
+    if (selectedIndex === q.correct) {
+
+        answerButtons[selectedIndex]
+            .classList.add("correct");
+
+        score++;
+
+
+        document.getElementById("feedback").textContent =
+            getRandomMessage(correctMessages);
+
+    }
+
+    else {
+
+        answerButtons[selectedIndex]
+            .classList.add("wrong");
+
+        answerButtons[q.correct]
+            .classList.add("correct");
+
+
+        document.getElementById("feedback").textContent =
+            getRandomMessage(wrongMessages);
+
+    }
+
+
+    document.getElementById("score").textContent =
+        `Punkte: ${score}`;
+
+
+    const nextButton =
+        document.getElementById("next-btn");
+
+
+    nextButton.classList.remove("hidden");
+
+
+    if (currentQuestion === questions.length - 1) {
+
+        nextButton.textContent =
+            "🏆 Ergebnis anzeigen";
+
+    }
+
+    else {
+
+        nextButton.textContent =
+            "Nächste Frage →";
+
+    }
+
+}
+
+
+/* =========================
+   NÄCHSTE FRAGE
+========================= */
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (currentQuestion < questions.length) {
+
+        showQuestion();
+
+    }
+
+    else {
+
+        showResult();
+
+    }
+
+}
+
+
+/* =========================
+   ERGEBNIS
+========================= */
+
+function showResult() {
+
+    showScreen("result-screen");
+
+
+    const percentage =
+        Math.round(
+            (score / questions.length) * 100
+        );
+
+
+    document.getElementById("result-score").textContent =
+        `${score} von ${questions.length} Punkten (${percentage}%)`;
+
+
+    let title;
+    let text;
+    let icon;
+
+
+    if (percentage >= 90) {
+
+        icon = "🏆";
+        title = "Fantastisch!";
+
+        text =
+            "Du hast ein hervorragendes Ergebnis erreicht! 🎉";
+
+    }
+
+    else if (percentage >= 70) {
+
+        icon = "🎉";
+        title = "Sehr gut!";
+
+        text =
+            "Du hast richtig gut abgeschnitten! 🌟";
+
+    }
+
+    else if (percentage >= 50) {
+
+        icon = "👍";
+        title = "Gut gemacht!";
+
+        text =
+            "Das war eine solide Leistung! 💪";
+
+    }
+
+    else {
+
+        icon = "💪";
+        title = "Weiter üben!";
+
+        text =
+            "Du kannst beim nächsten Mal noch mehr Punkte holen! 🚀";
+
+    }
+
+
+    document.getElementById("result-icon").textContent =
+        icon;
+
+    document.getElementById("result-title").textContent =
+        title;
+
+    document.getElementById("result-text").textContent =
+        text;
+
+
+    /*
+       Nach 5 Sekunden versucht die Seite,
+       sich automatisch zu schließen.
+    */
+
+    setTimeout(() => {
+
+        window.close();
+
+        /*
+           Manche Browser erlauben window.close()
+           nur bei Fenstern, die per JavaScript
+           geöffnet wurden.
+        */
+
+        setTimeout(() => {
+
+            document.querySelector(".close-message").textContent =
+                "✅ Quiz beendet! Du kannst dieses Fenster jetzt schließen.";
+
+        }, 500);
+
+    }, 5000);
+
+}
+
+</script>
+
+</body>
+</html>
+```
